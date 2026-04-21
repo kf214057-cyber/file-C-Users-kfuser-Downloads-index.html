@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>肌膚煉金術 — 私密體驗工作坊</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Noto+Serif+TC:wght@300;400&family=Tenor+Sans&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F7F0E6;
+    --ivory: #FAF6EF;
+    --gold: #C9A96E;
+    --gold-light: #E8D5A3;
+    --deep: #1A1410;
+    --mocha: #4A3728;
+    --rose: #C4907A;
+    --rose-pale: #EDD5C8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    color: var(--deep);
+    font-family: 'Noto Serif TC', serif;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    background: var(--mocha);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 60px;
+    position: relative;
+  }
+
+  .hero-left::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 70%, rgba(196,144,122,0.25) 0%, transparent 60%);
+  }
+
+  .hero-orb {
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%,
+      rgba(232,213,163,0.9) 0%,
+      rgba(201,169,110,0.7) 40%,
+      rgba(74,55,40,0.4) 80%,
+      transparent 100%);
+    box-shadow:
+      0 0 80px rgba(201,169,110,0.3),
+      inset 0 0 60px rgba(255,255,255,0.1);
+    animation: pulse 5s ease-in-out infinite;
+    position: relative;
+    z-index: 1;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.9; }
+    50% { transform: scale(1.04); opacity: 1; }
+  }
+
+  .hero-left .decor-line {
+    position: absolute;
+    width: 1px;
+    height: 200px;
+    background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+    right: 0; top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.4;
+  }
+
+  .hero-right {
+    background: var(--ivory);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 70px 80px 80px;
+  }
+
+  .badge {
+    display: inline-block;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-family: 'Tenor Sans', sans-serif;
+    font-size: 10px;
+    letter-spacing: 4px;
+    padding: 6px 16px;
+    margin-bottom: 36px;
+    width: fit-content;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(42px, 5vw, 64px);
+    line-height: 1.1;
+    color: var(--mocha);
+    margin-bottom: 8px;
+    animation: fadeUp 0.8s 0.15s ease both;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--rose);
+  }
+
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 300;
+    color: var(--gold);
+    letter-spacing: 2px;
+    margin-bottom: 32px;
+    animation: fadeUp 0.8s 0.25s ease both;
+  }
+
+  .hero-desc {
+    font-size: 14px;
+    line-height: 2;
+    color: #6B5B4E;
+    max-width: 380px;
+    margin-bottom: 48px;
+    animation: fadeUp 0.8s 0.35s ease both;
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 48px;
+    animation: fadeUp 0.8s 0.45s ease both;
+  }
+
+  .info-item {
+    padding: 16px 20px;
+    border-left: 2px solid var(--gold-light);
+  }
+
+  .info-item .label {
+    font-family: 'Tenor Sans', sans-serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+
+  .info-item .value {
+    font-size: 13px;
+    color: var(--mocha);
+    font-weight: 400;
+  }
+
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--mocha);
+    color: var(--gold-light);
+    border: none;
+    padding: 18px 40px;
+    font-family: 'Tenor Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    animation: fadeUp 0.8s 0.55s ease both;
+    width: fit-content;
+  }
+
+  .cta-btn:hover {
+    background: var(--gold);
+    color: var(--mocha);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(201,169,110,0.3);
+  }
+
+  .cta-btn .arrow { font-size: 16px; transition: transform 0.3s; }
+  .cta-btn:hover .arrow { transform: translateX(4px); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── COPY SECTION ── */
+  .copy-section {
+    background: var(--mocha);
+    padding: 100px 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .copy-section::before {
+    content: '美';
+    position: absolute;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 400px;
+    color: rgba(255,255,255,0.03);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .copy-section .section-tag {
+    font-family: 'Tenor Sans', sans-serif;
+    font-size: 9px;
+    letter-spacing: 5px;
+    color: var(--gold);
+    margin-bottom: 40px;
+  }
+
+  .copy-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(32px, 4vw, 52px);
+    color: var(--ivory);
+    max-width: 700px;
+    margin: 0 auto 24px;
+    line-height: 1.3;
+  }
+
+  .copy-headline em { color: var(--rose-pale); font-style: italic; }
+
+  .copy-body {
+    font-size: 14px;
+    line-height: 2.2;
+    color: rgba(250,246,239,0.65);
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* ── BENEFITS ── */
+  .benefits {
+    background: var(--ivory);
+    padding: 100px 40px;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 70px;
+  }
+
+  .section-tag {
+    font-family: 'Tenor Sans', sans-serif;
+    font-size: 9px;
+    letter-spacing: 5px;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(28px, 3vw, 44px);
+    color: var(--mocha);
+  }
+
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    max-width: 960px;
+    margin: 0 auto;
+    background: var(--gold-light);
+  }
+
+  .benefit-card {
+    background: var(--ivory);
+    padding: 48px 36px;
+    transition: background 0.3s;
+  }
+
+  .benefit-card:hover { background: #F2EAD8; }
+
+  .benefit-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 56px;
+    font-weight: 300;
+    color: var(--gold-light);
+    line-height: 1;
+    margin-bottom: 20px;
+  }
+
+  .benefit-title {
+    font-size: 15px;
+    color: var(--mocha);
+    font-weight: 400;
+    margin-bottom: 12px;
+  }
+
+  .benefit-desc {
+    font-size: 13px;
+    line-height: 1.9;
+    color: #7A6556;
+  }
+
+  /* ── SCHEDULE ── */
+  .schedule {
+    background: var(--cream);
+    padding: 100px 40px;
+  }
+
+  .timeline {
+    max-width: 680px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 80px; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+  }
+
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 32px;
+    margin-bottom: 48px;
+    align-items: start;
+  }
+
+  .timeline-time {
+    text-align: right;
+    padding-right: 32px;
+    padding-top: 4px;
+  }
+
+  .time-text {
+    font-family: 'Tenor Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--gold);
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: 74px;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: var(--ivory);
+    border: 2px solid var(--gold);
+  }
+
+  .timeline-content {
+    padding-left: 24px;
+    border-left: none;
+  }
+
+  .timeline-content h4 {
+    font-size: 15px;
+    color: var(--mocha);
+    margin-bottom: 6px;
+  }
+
+  .timeline-content p {
+    font-size: 13px;
+    color: #7A6556;
+    line-height: 1.8;
+  }
+
+  /* ── REGISTER FORM ── */
+  .register {
+    background: var(--mocha);
+    padding: 100px 40px;
+  }
+
+  .form-wrap {
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .form-wrap .section-tag { color: var(--gold); margin-bottom: 16px; }
+  .form-wrap .section-title { color: var(--ivory); margin-bottom: 12px; }
+
+  .form-tagline {
+    font-size: 13px;
+    color: rgba(250,246,239,0.55);
+    margin-bottom: 52px;
+    line-height: 2;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .form-group {
+    margin-bottom: 24px;
+  }
+
+  .form-group label {
+    display: block;
+    font-family: 'Tenor Sans', sans-serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(201,169,110,0.3);
+    color: var(--ivory);
+    padding: 14px 18px;
+    font-family: 'Noto Serif TC', serif;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.3s;
+    appearance: none;
+  }
+
+  .form-group input::placeholder,
+  .form-group textarea::placeholder {
+    color: rgba(250,246,239,0.25);
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--gold);
+    background: rgba(255,255,255,0.09);
+  }
+
+  .form-group select option { background: var(--mocha); }
+
+  .form-group textarea { resize: none; height: 100px; }
+
+  .skin-types {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .skin-chip {
+    padding: 8px 18px;
+    border: 1px solid rgba(201,169,110,0.3);
+    color: rgba(250,246,239,0.5);
+    font-family: 'Tenor Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.25s;
+    background: transparent;
+  }
+
+  .skin-chip.active,
+  .skin-chip:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(201,169,110,0.1);
+  }
+
+  .skin-type-label {
+    font-family: 'Tenor Sans', sans-serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .submit-btn {
+    width: 100%;
+    background: var(--gold);
+    color: var(--mocha);
+    border: none;
+    padding: 20px;
+    font-family: 'Tenor Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    cursor: pointer;
+    margin-top: 16px;
+    transition: all 0.3s;
+  }
+
+  .submit-btn:hover {
+    background: var(--gold-light);
+    box-shadow: 0 8px 32px rgba(201,169,110,0.25);
+    transform: translateY(-2px);
+  }
+
+  .form-note {
+    text-align: center;
+    font-size: 11px;
+    color: rgba(250,246,239,0.3);
+    margin-top: 20px;
+    line-height: 2;
+  }
+
+  /* ── SUCCESS STATE ── */
+  .success-state {
+    display: none;
+    text-align: center;
+    padding: 60px 20px;
+  }
+
+  .success-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 1px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 32px;
+    font-size: 32px;
+  }
+
+  .success-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    color: var(--ivory);
+    font-weight: 300;
+    margin-bottom: 16px;
+  }
+
+  .success-msg {
+    font-size: 13px;
+    color: rgba(250,246,239,0.55);
+    line-height: 2;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--deep);
+    padding: 48px 40px;
+    text-align: center;
+  }
+
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    color: var(--gold);
+    letter-spacing: 6px;
+    font-weight: 300;
+    margin-bottom: 16px;
+  }
+
+  .footer-line {
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+    margin: 0 auto 16px;
+    opacity: 0.4;
+  }
+
+  .footer-text {
+    font-size: 11px;
+    color: rgba(255,255,255,0.25);
+    letter-spacing: 1px;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { min-height: 260px; }
+    .hero-orb { width: 200px; height: 200px; }
+    .hero-right { padding: 60px 32px; }
+    .hero-left .decor-line { display: none; }
+    .info-grid { grid-template-columns: 1fr; }
+    .benefits-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .timeline::before { left: 60px; }
+    .timeline-item { grid-template-columns: 100px 1fr; }
+    .timeline-dot { left: 54px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-orb"></div>
+    <div class="decor-line"></div>
+  </div>
+  <div class="hero-right">
+    <div class="badge">EXCLUSIVE WORKSHOP · 限額體驗</div>
+    <h1 class="hero-title">肌膚<br><em>煉金術</em></h1>
+    <p class="hero-subtitle">私密保養體驗工作坊</p>
+    <p class="hero-desc">
+      每一寸肌膚，都值得被認真對待。<br>
+      這不只是一堂保養課，<br>
+      而是一場與自己肌膚的深度對話。<br><br>
+      專業美容師帶領你解讀肌膚語言，<br>
+      找到屬於你的保養儀式。
+    </p>
+    <div class="info-grid">
+      <div class="info-item">
+        <div class="label">DATE · 日期</div>
+        <div class="value">2026年5月3日（六）</div>
+      </div>
+      <div class="info-item">
+        <div class="label">TIME · 時間</div>
+        <div class="value">14:00 — 17:00</div>
+      </div>
+      <div class="info-item">
+        <div class="label">VENUE · 地點</div>
+        <div class="value">台北市信義區<br>璞玉美學空間</div>
+      </div>
+      <div class="info-item">
+        <div class="label">CAPACITY · 名額</div>
+        <div class="value">限定 12 位<br>名額極為有限</div>
+      </div>
+    </div>
+    <a href="#register" class="cta-btn">
+      立即搶先報名 <span class="arrow">→</span>
+    </a>
+  </div>
+</section>
+
+<!-- COPY -->
+<section class="copy-section">
+  <div style="max-width:800px; margin:0 auto; padding:0 40px;">
+    <p class="section-tag">WHY YOU SHOULD ATTEND</p>
+    <h2 class="copy-headline">
+      你的肌膚從未<em>被如此認真傾聽</em>過
+    </h2>
+    <p class="copy-body">
+      市面上的保養建議千篇一律，卻忽略了最重要的事——你的肌膚是獨一無二的。<br>
+      我們相信，真正有效的保養，始於深刻的自我認識。<br>
+      這場工作坊，讓你帶著問題來，帶著答案回家。
+    </p>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="benefits">
+  <div class="section-header">
+    <p class="section-tag">WHAT YOU'LL GAIN</p>
+    <h2 class="section-title">你將在這裡獲得</h2>
+  </div>
+  <div class="benefits-grid">
+    <div class="benefit-card">
+      <div class="benefit-num">01</div>
+      <h3 class="benefit-title">專業肌膚檢測分析</h3>
+      <p class="benefit-desc">使用專業儀器進行水分、油脂、毛孔及肌齡檢測，讓數據說話，不再憑感覺保養。</p>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-num">02</div>
+      <h3 class="benefit-title">客製化保養路徑規劃</h3>
+      <p class="benefit-desc">由資深美容師一對一解讀你的肌膚報告，為你量身制定最適合的保養步驟與產品選擇。</p>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-num">03</div>
+      <h3 class="benefit-title">精選保養品實際試用</h3>
+      <p class="benefit-desc">親手體驗多款精選保養品，在專業指導下正確使用，感受肌膚的即時反應與改變。</p>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-num">04</div>
+      <h3 class="benefit-title">保養成分解碼課程</h3>
+      <p class="benefit-desc">學會看懂成分表，了解玻尿酸、維C、A醇等明星成分的正確使用方式與搭配禁忌。</p>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-num">05</div>
+      <h3 class="benefit-title">限定禮盒伴手禮</h3>
+      <p class="benefit-desc">每位出席者皆可獲得精心策劃的限定保養禮盒，市值超過 $1,800，帶著這份禮物開啟新保養旅程。</p>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-num">06</div>
+      <h3 class="benefit-title">課後專屬社群支持</h3>
+      <p class="benefit-desc">加入私密保養社群，課後持續獲得美容師的線上問答支持，保養路上不孤單。</p>
+    </div>
+  </div>
+</section>
+
+<!-- SCHEDULE -->
+<section class="schedule">
+  <div class="section-header">
+    <p class="section-tag">PROGRAM FLOW</p>
+    <h2 class="section-title">活動流程</h2>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item" style="position:relative">
+      <div class="timeline-dot" style="margin-top:4px"></div>
+      <div class="timeline-time"><span class="time-text">14:00</span></div>
+      <div class="timeline-content">
+        <h4>迎賓 · 肌膚問卷填寫</h4>
+        <p>享用歡迎飲品，填寫肌膚狀況問卷，讓美容師事先了解你的肌膚需求。</p>
+      </div>
+    </div>
+    <div class="timeline-item" style="position:relative">
+      <div class="timeline-dot" style="margin-top:4px"></div>
+      <div class="timeline-time"><span class="time-text">14:20</span></div>
+      <div class="timeline-content">
+        <h4>保養成分解碼工作坊</h4>
+        <p>深入淺出地認識保養成分，學會如何閱讀成分表並選擇適合自己的產品。</p>
+      </div>
+    </div>
+    <div class="timeline-item" style="position:relative">
+      <div class="timeline-dot" style="margin-top:4px"></div>
+      <div class="timeline-time"><span class="time-text">15:00</span></div>
+      <div class="timeline-content">
+        <h4>一對一肌膚檢測 + 諮詢</h4>
+        <p>專業美容師使用儀器進行個人肌膚檢測，並給予客製化保養建議。</p>
+      </div>
+    </div>
+    <div class="timeline-item" style="position:relative">
+      <div class="timeline-dot" style="margin-top:4px"></div>
+      <div class="timeline-time"><span class="time-text">15:45</span></div>
+      <div class="timeline-content">
+        <h4>精品保養品試用體驗</h4>
+        <p>在正確指引下，實際試用多款精選保養品，即時感受肌膚改變。</p>
+      </div>
+    </div>
+    <div class="timeline-item" style="position:relative">
+      <div class="timeline-dot" style="margin-top:4px"></div>
+      <div class="timeline-time"><span class="time-text">16:30</span></div>
+      <div class="timeline-content">
+        <h4>Q&A · 禮盒領取 · 交流</h4>
+        <p>自由提問，領取限定禮盒，與其他學員及美容師輕鬆交流，課程圓滿收尾。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REGISTER FORM -->
+<section class="register" id="register">
+  <div class="form-wrap">
+    <p class="section-tag">RESERVE YOUR SPOT</p>
+    <h2 class="section-title" style="font-family:'Cormorant Garamond',serif; font-weight:300; font-size:clamp(28px,3vw,44px); margin-bottom:12px;">立即報名</h2>
+    <p class="form-tagline">
+      名額僅限 12 位，以報名先後順序錄取。<br>
+      報名成功後將寄送確認信至您的信箱。
+    </p>
+
+    <div id="formArea">
+      <div class="form-row">
+        <div class="form-group">
+          <label>FULL NAME · 姓名</label>
+          <input type="text" id="name" placeholder="請輸入您的姓名">
+        </div>
+        <div class="form-group">
+          <label>PHONE · 聯絡電話</label>
+          <input type="tel" id="phone" placeholder="0912-345-678">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>EMAIL · 電子信箱</label>
+        <input type="email" id="email" placeholder="your@email.com">
+      </div>
+      <div class="form-group">
+        <label>AGE RANGE · 年齡區間</label>
+        <select id="age">
+          <option value="" disabled selected>請選擇您的年齡區間</option>
+          <option>18 — 24 歲</option>
+          <option>25 — 34 歲</option>
+          <option>35 — 44 歲</option>
+          <option>45 歲以上</option>
+        </select>
+      </div>
+
+      <span class="skin-type-label">SKIN TYPE · 膚質類型（可複選）</span>
+      <div class="skin-types">
+        <button class="skin-chip" onclick="toggleChip(this)">乾性肌</button>
+        <button class="skin-chip" onclick="toggleChip(this)">油性肌</button>
+        <button class="skin-chip" onclick="toggleChip(this)">混合肌</button>
+        <button class="skin-chip" onclick="toggleChip(this)">敏感肌</button>
+        <button class="skin-chip" onclick="toggleChip(this)">熟齡肌</button>
+        <button class="skin-chip" onclick="toggleChip(this)">不確定</button>
+      </div>
+
+      <div class="form-group">
+        <label>CONCERN · 最想解決的肌膚困擾</label>
+        <textarea id="concern" placeholder="例如：毛孔粗大、暗沉、乾燥、細紋…"></textarea>
+      </div>
+
+      <button class="submit-btn" onclick="submitForm()">確認報名 · REGISTER NOW</button>
+      <p class="form-note">報名即表示同意活動條款。如有疑問請聯繫 hello@skinalchemy.com<br>活動費用：$980（含限定禮盒，現場憑報名確認信入場）</p>
+    </div>
+
+    <div class="success-state" id="successState">
+      <div class="success-icon">✦</div>
+      <h3 class="success-title">報名成功</h3>
+      <p class="success-msg">
+        感謝您的報名，我們已收到您的申請。<br>
+        確認信將於 24 小時內寄至您的信箱。<br><br>
+        期待在工作坊與您相遇 ✦
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">SKIN ALCHEMY</div>
+  <div class="footer-line"></div>
+  <p class="footer-text">© 2026 Skin Alchemy Studio · All Rights Reserved</p>
+</footer>
+
+<script>
+  function toggleChip(el) {
+    el.classList.toggle('active');
+  }
+
+  function submitForm() {
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const age = document.getElementById('age').value;
+
+    if (!name || !phone || !email || !age) {
+      alert('請填寫所有必填欄位（姓名、電話、信箱、年齡區間）');
+      return;
+    }
+
+    if (!/^[\w\.-]+@[\w\.-]+\.\w+$/.test(email)) {
+      alert('請輸入正確的電子信箱格式');
+      return;
+    }
+
+    document.getElementById('formArea').style.display = 'none';
+    document.getElementById('successState').style.display = 'block';
+    window.scrollTo({ top: document.getElementById('register').offsetTop, behavior: 'smooth' });
+  }
+
+  // Smooth scroll for CTA
+  document.querySelector('.cta-btn').addEventListener('click', function(e) {
+    e.preventDefault();
+    document.getElementById('register').scrollIntoView({ behavior: 'smooth' });
+  });
+</script>
+</body>
+</html>
